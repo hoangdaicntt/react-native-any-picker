@@ -1,0 +1,62 @@
+{
+  "name": "react-native-any-picker",
+  "version": "1.0.0",
+  "description": "Customizable scroll-based pickers for React Native (select, date, time)",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./select": {
+      "types": "./lib/select/index.d.ts",
+      "default": "./lib/select/index.js"
+    },
+    "./date": {
+      "types": "./lib/date/index.d.ts",
+      "default": "./lib/date/index.js"
+    },
+    "./time": {
+      "types": "./lib/time/index.d.ts",
+      "default": "./lib/time/index.js"
+    }
+  },
+  "files": [
+    "lib",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "clean": "rm -rf lib"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-native": ">=0.60.0",
+    "@shopify/flash-list": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-native": "^0.72.0",
+    "typescript": "^5.0.0",
+    "@shopify/flash-list": "^1.7.1"
+  },
+  "keywords": [
+    "react-native",
+    "picker",
+    "select",
+    "date-picker",
+    "time-picker",
+    "scroll-picker",
+    "ios-picker",
+    "android-picker"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

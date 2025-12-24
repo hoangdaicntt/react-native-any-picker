@@ -1,6 +1,9 @@
-### ReactNative template
-# React Native Stack Base
-
-.expo
-__generated__
-
+lib/
+node_modules/
+*.log
+.DS_Store
+*.tgz
+.idea
+.vscode
+yarn.lock
+package-lock.json
