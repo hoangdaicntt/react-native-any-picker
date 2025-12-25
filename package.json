@@ -1,6 +1,6 @@
 {
   "name": "react-native-any-picker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Customizable iOS-style scroll pickers for React Native - SelectPicker, DatePicker, TimePicker, and DateTimePicker components",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -24,6 +24,14 @@
     "./datetime": {
       "types": "./lib/datetime/index.d.ts",
       "default": "./lib/datetime/index.js"
+    },
+    "./modal": {
+      "types": "./lib/modal/index.d.ts",
+      "default": "./lib/modal/index.js"
+    },
+    "./bottomsheet": {
+      "types": "./lib/bottomsheet/index.d.ts",
+      "default": "./lib/bottomsheet/index.js"
     }
   },
   "files": [
@@ -57,7 +65,9 @@
     "android-picker",
     "moment",
     "flash-list",
-    "typescript"
+    "typescript",
+    "modal",
+    "bottomsheet"
   ],
   "author": "Hoàng Đại <hoangdaicntt@gmail.com>",
   "license": "MIT",

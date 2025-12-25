@@ -5,6 +5,8 @@ export { SelectPicker } from './select';
 export { DatePicker } from './date';
 export { TimePicker } from './time';
 export { DateTimePicker } from './datetime';
+export { PickerModal } from './modal';
+export { PickerBottomSheet } from './bottomsheet';
 
 // Type exports
 export type {
@@ -16,4 +18,6 @@ export type {
     DatePickerProps,
     TimePickerProps,
     DateTimePickerProps,
+    PickerModalProps,
+    PickerBottomSheetProps,
 } from './core/types';

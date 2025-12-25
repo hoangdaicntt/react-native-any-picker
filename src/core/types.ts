@@ -1,4 +1,4 @@
-import { ViewStyle } from 'react-native';
+import { ViewStyle, TextStyle } from 'react-native';
 
 /**
  * Theme configuration for customizing picker appearance
@@ -137,4 +137,100 @@ export interface DateTimePickerProps {
         ampm?: number;
     };
     style?: ViewStyle;
+}
+
+/**
+ * Union type for all picker props
+ */
+export type AnyPickerProps = SelectPickerProps | DatePickerProps | TimePickerProps | DateTimePickerProps;
+
+/**
+ * Props for PickerModal component
+ */
+export interface PickerModalProps {
+    visible: boolean;
+    onClose: () => void;
+
+    // Picker configuration
+    pickerType: 'select' | 'date' | 'time' | 'datetime';
+    pickerProps: AnyPickerProps;
+
+    // Header customization
+    header?: {
+        title?: string;
+        leftButton?: {
+            text?: string;
+            onPress?: () => void;
+            style?: TextStyle;
+        };
+        rightButton?: {
+            text?: string;
+            onPress?: () => void;
+            style?: TextStyle;
+        };
+        style?: ViewStyle;
+    };
+
+    // Footer customization (optional)
+    footer?: {
+        leftButton?: {
+            text?: string;
+            onPress?: () => void;
+            style?: TextStyle;
+        };
+        rightButton?: {
+            text?: string;
+            onPress?: () => void;
+            style?: TextStyle;
+        };
+        style?: ViewStyle;
+    };
+
+    // Modal behavior
+    closeOnBackdrop?: boolean;
+    animationType?: 'slide' | 'fade' | 'none';
+    backdropOpacity?: number;
+
+    // Style overrides
+    containerStyle?: ViewStyle;
+    contentStyle?: ViewStyle;
+}
+
+/**
+ * Props for PickerBottomSheet component
+ */
+export interface PickerBottomSheetProps {
+    visible: boolean;
+    onClose: () => void;
+
+    // Picker configuration
+    pickerType: 'select' | 'date' | 'time' | 'datetime';
+    pickerProps: AnyPickerProps;
+
+    // Header customization
+    header?: {
+        title?: string;
+        showHandle?: boolean;
+        leftButton?: {
+            text?: string;
+            onPress?: () => void;
+            style?: TextStyle;
+        };
+        rightButton?: {
+            text?: string;
+            onPress?: () => void;
+            style?: TextStyle;
+        };
+        style?: ViewStyle;
+    };
+
+    // Sheet behavior
+    closeOnBackdrop?: boolean;
+    backdropOpacity?: number;
+    height?: number | 'auto';
+
+    // Style overrides
+    containerStyle?: ViewStyle;
+    contentStyle?: ViewStyle;
+    handleStyle?: ViewStyle;
 }

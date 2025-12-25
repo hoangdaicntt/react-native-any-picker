@@ -86,7 +86,7 @@ export const PickerExamples = () => {
                             <SelectPicker
                                 items={fruitItems}
                                 value={selectedFruit}
-                                onValueChange={setSelectedFruit}
+                                onChange={setSelectedFruit}
                                 theme={customTheme}
                             />
                         </View>
@@ -125,7 +125,7 @@ export const PickerExamples = () => {
                             </View>
                             <DatePicker
                                 value={selectedDate}
-                                onValueChange={setSelectedDate}
+                                onChange={setSelectedDate}
                                 minimumDate={new Date(2000, 0, 1)}
                                 maximumDate={new Date(2030, 11, 31)}
                                 theme={customTheme}
@@ -166,8 +166,8 @@ export const PickerExamples = () => {
                             </View>
                             <TimePicker
                                 value={selectedTime}
-                                onValueChange={setSelectedTime}
-                                format="12"
+                                onChange={setSelectedTime}
+                                timeFormat="12"
                                 minuteInterval={5}
                                 theme={customTheme}
                                 texts={{ am: 'AM', pm: 'PM' }}

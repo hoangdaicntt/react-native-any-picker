@@ -282,6 +282,55 @@ interface ThemeConfig {
 }
 ```
 
+## Modal & BottomSheet Wrappers
+
+For easier integration, use the pre-built modal wrappers:
+
+```tsx
+import { PickerModal, PickerBottomSheet } from 'react-native-any-picker';
+
+function MyComponent() {
+  const [showModal, setShowModal] = useState(false);
+  const [date, setDate] = useState(new Date());
+  
+  return (
+    <>
+      <Button title="Show Picker" onPress={() => setShowModal(true)} />
+      
+      {/* Full-screen Modal */}
+      <PickerModal
+        visible={showModal}
+        onClose={() => setShowModal(false)}
+        pickerType="datetime"
+        pickerProps={{
+          value: date,
+          onChange: setDate,
+          format: "DD/MMM/YYYY",
+          timeFormat: "12"
+        }}
+        header={{
+          title: "Select Date & Time"
+        }}
+      />
+      
+      {/* Bottom Sheet */}
+      <PickerBottomSheet
+        visible={showModal}
+        onClose={() => setShowModal(false)}
+        pickerType="date"
+        pickerProps={{
+          value: date,
+          onChange: setDate
+        }}
+        header={{
+          showHandle: true
+        }}
+      />
+    </>
+  );
+}
+```
+
 ## Modular Imports
 
 You can import pickers individually for better tree-shaking:
