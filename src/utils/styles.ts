@@ -33,7 +33,8 @@ export const sharedStyles = StyleSheet.create({
     wheelItem: {
         height: ITEM_HEIGHT,
         justifyContent: 'center',
-        paddingHorizontal: 4,
         alignItems: 'center',
+        paddingHorizontal: 8,
+        flexDirection: 'row',
     },
 });

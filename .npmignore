@@ -1,2 +1,23 @@
-lib/
+# Source files
+src/
+tsconfig.json
+
+# Development files
+example-usage.tsx
+.idea/
+.vscode/
+
+# Git
+.git/
+.gitignore
+
+# Node
 node_modules/
+
+# Build artifacts during development
+*.log
+*.tgz
+
+# OS files
+.DS_Store
+Thumbs.db

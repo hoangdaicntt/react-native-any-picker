@@ -38,12 +38,18 @@ export const PickerWheel: React.FC<PickerWheelProps> = ({
     useEffect(() => {
         const index = data.indexOf(selectedValue);
         if (index >= 0) {
-            scrollRef.current?.scrollToOffset({
-                offset: index * ITEM_HEIGHT,
-                animated: false
-            });
-            setScrollOffset(index);
+            // Use setTimeout to ensure FlashList is fully mounted
+            const timer = setTimeout(() => {
+                scrollRef.current?.scrollToOffset({
+                    offset: index * ITEM_HEIGHT,
+                    animated: false
+                });
+                setScrollOffset(index);
+            }, 100);
+
+            return () => clearTimeout(timer);
         }
+        return undefined;
     }, [selectedValue, data]);
 
     // Calculate container style
@@ -106,8 +112,6 @@ export const PickerWheel: React.FC<PickerWheelProps> = ({
                     return (
                         <View key={index} style={[sharedStyles.wheelItem, { opacity }]}>
                             <Text
-                                numberOfLines={1}
-                                ellipsizeMode="clip"
                                 allowFontScaling={false}
                                 style={{
                                     fontSize,

@@ -1,7 +1,7 @@
-import { ViewStyle, TextStyle } from 'react-native';
+import { ViewStyle } from 'react-native';
 
 /**
- * Theme configuration for picker styling
+ * Theme configuration for customizing picker appearance
  */
 export interface ThemeConfig {
     colors?: {
@@ -22,7 +22,7 @@ export interface ThemeConfig {
 }
 
 /**
- * Configuration for a single picker wheel
+ * Configuration for a single wheel in the picker
  */
 export interface WheelConfig {
     data: (string | number)[];
@@ -55,7 +55,6 @@ export interface PickerCoreProps {
     wheels: WheelConfig[];
     theme?: ThemeConfig;
     style?: ViewStyle;
-    indicatorStyle?: ViewStyle;
 }
 
 /**
@@ -68,7 +67,6 @@ export interface SelectPickerProps<T = any> {
     placeholder?: string;
     theme?: ThemeConfig;
     style?: ViewStyle;
-    textStyle?: TextStyle;
 }
 
 /**
@@ -77,14 +75,19 @@ export interface SelectPickerProps<T = any> {
 export interface DatePickerProps {
     value: Date;
     onChange: (date: Date) => void;
-    format?: string; // e.g., "DD/MMM/YYYY", "MMM/DD/YYYY", "YYYY/MM/DD"
+    format?: string;
     minimumDate?: Date;
     maximumDate?: Date;
     locale?: string;
-    theme?: ThemeConfig;
     texts?: {
         months?: string[];
     };
+    columnWidths?: {
+        month?: number;
+        day?: number;
+        year?: number;
+    };
+    theme?: ThemeConfig;
     style?: ViewStyle;
 }
 
@@ -94,13 +97,18 @@ export interface DatePickerProps {
 export interface TimePickerProps {
     value: Date;
     onChange: (date: Date) => void;
-    timeFormat?: '12' | '24'; // Renamed from 'format' to avoid confusion with date format
+    timeFormat?: '12' | '24';
     minuteInterval?: number;
-    theme?: ThemeConfig;
     texts?: {
         am?: string;
         pm?: string;
     };
+    columnWidths?: {
+        hour?: number;
+        minute?: number;
+        ampm?: number;
+    };
+    theme?: ThemeConfig;
     style?: ViewStyle;
 }
 
@@ -121,6 +129,12 @@ export interface DateTimePickerProps {
         months?: string[];
         am?: string;
         pm?: string;
+    };
+    columnWidths?: {
+        date?: number;
+        hour?: number;
+        minute?: number;
+        ampm?: number;
     };
     style?: ViewStyle;
 }

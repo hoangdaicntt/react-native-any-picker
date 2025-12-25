@@ -5,7 +5,7 @@ import { DateTimePickerProps, WheelConfig } from '../core/types';
 
 /**
  * DateTimePicker - Combined date and time selection
- * 
+ *
  * @example
  * ```tsx
  * <DateTimePicker
@@ -29,6 +29,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
     locale: _locale = 'en',
     theme,
     texts,
+    columnWidths,
     style,
 }) => {
     const [selectedDateTime, setSelectedDateTime] = useState(moment(value));
@@ -163,8 +164,8 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
         onChange(newDateTime.toDate());
     };
 
-    // Calculate date column width based on format
-    const dateWidth = Math.max(120, format.length * 10);
+    // Calculate date column width based on format - increased to ensure full text display
+    const dateWidth = columnWidths?.date || Math.max(120, format.length * 15 + 40);
 
     // Build date wheel (single column)
     const dateWheel: WheelConfig = {
@@ -182,7 +183,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
             data: hours,
             selectedValue: getCurrentDisplayHour(),
             onValueChange: handleHourChange,
-            width: 60,
+            width: columnWidths?.hour || 45,
             fixedWidth: false,
             textAlign: 'center',
         },
@@ -190,7 +191,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
             data: minutes,
             selectedValue: getClosestMinute(currentMinute),
             onValueChange: handleMinuteChange,
-            width: 60,
+            width: columnWidths?.minute || 45,
             fixedWidth: false,
             textAlign: 'center',
         },
@@ -202,7 +203,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
             data: ampm,
             selectedValue: isPM ? pmLabel : amLabel,
             onValueChange: handleAMPMChange,
-            width: 60,
+            width: columnWidths?.ampm || 45,
             fixedWidth: false,
             textAlign: 'center',
         });

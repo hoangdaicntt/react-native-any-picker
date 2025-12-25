@@ -13,7 +13,6 @@ export const PickerCore: React.FC<PickerCoreProps> = ({
     wheels,
     theme,
     style,
-    indicatorStyle,
 }) => {
     // Get theme colors with defaults
     const borderColor = theme?.colors?.border || DEFAULT_COLORS.border;
@@ -25,7 +24,6 @@ export const PickerCore: React.FC<PickerCoreProps> = ({
         ...sharedStyles.selectionIndicator,
         borderColor,
         backgroundColor: indicatorColor,
-        ...indicatorStyle,
     };
 
     return (

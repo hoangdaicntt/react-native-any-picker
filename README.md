@@ -2,6 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/react-native-any-picker.svg)](https://www.npmjs.com/package/react-native-any-picker)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub](https://img.shields.io/github/stars/hoangdaicntt/react-native-any-picker?style=social)](https://github.com/hoangdaicntt/react-native-any-picker)
 
 Customizable, iOS-style scroll pickers for React Native with support for select, date, time, and datetime picking. Built with TypeScript and powered by moment.js for robust date/time handling.
 
@@ -148,6 +149,7 @@ import { DatePicker } from 'react-native-any-picker';
 | `maximumDate` | `Date` | `undefined` | Maximum selectable date |
 | `locale` | `string` | `"en"` | Locale for date formatting |
 | `texts` | `{months?: string[]}` | `undefined` | Custom month names |
+| `columnWidths` | `{month?: number, day?: number, year?: number}` | `undefined` | Manual column width overrides |
 | `theme` | `ThemeConfig` | `undefined` | Custom theme configuration |
 | `style` | `ViewStyle` | `undefined` | Container style |
 
@@ -183,6 +185,7 @@ import { TimePicker } from 'react-native-any-picker';
 | `timeFormat` | `'12' \| '24'` | `'12'` | Time display format |
 | `minuteInterval` | `number` | `1` | Minute step interval (e.g., 5, 15, 30) |
 | `texts` | `{am?: string, pm?: string}` | `{am: 'AM', pm: 'PM'}` | Custom AM/PM labels |
+| `columnWidths` | `{hour?: number, minute?: number, ampm?: number}` | `undefined` | Manual column width overrides |
 | `theme` | `ThemeConfig` | `undefined` | Custom theme configuration |
 | `style` | `ViewStyle` | `undefined` | Container style |
 
@@ -223,6 +226,7 @@ import { DateTimePicker } from 'react-native-any-picker';
 | `minuteInterval` | `number` | `1` | Minute step interval |
 | `locale` | `string` | `"en"` | Locale for date formatting |
 | `texts` | `{months?: string[], am?: string, pm?: string}` | `undefined` | Custom labels |
+| `columnWidths` | `{date?: number, hour?: number, minute?: number, ampm?: number}` | `undefined` | Manual column width overrides |
 | `theme` | `ThemeConfig` | `undefined` | Custom theme configuration |
 | `style` | `ViewStyle` | `undefined` | Container style |
 
@@ -436,6 +440,11 @@ MIT
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+[GitHub Repository](https://github.com/hoangdaicntt/react-native-any-picker)
+
 ## Support
 
-If you encounter any issues or have questions, please file an issue on GitHub.
+If you encounter any issues or have questions:
+
+- 📝 [File an issue on GitHub](https://github.com/hoangdaicntt/react-native-any-picker/issues)
+- ⭐ [Star the repository](https://github.com/hoangdaicntt/react-native-any-picker) if you find it useful!
