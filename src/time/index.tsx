@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import moment from 'moment';
 import { PickerCore } from '../core/PickerCore';
 import { TimePickerProps, WheelConfig } from '../core/types';
 
@@ -10,38 +11,43 @@ import { TimePickerProps, WheelConfig } from '../core/types';
  * // 12-hour format
  * <TimePicker
  *   value={selectedTime}
- *   onValueChange={setSelectedTime}
- *   format="12"
+ *   onChange={setSelectedTime}
+ *   timeFormat="12"
  * />
  * 
  * // 24-hour format
  * <TimePicker
  *   value={selectedTime}
- *   onValueChange={setSelectedTime}
- *   format="24"
+ *   onChange={setSelectedTime}
+ *   timeFormat="24"
  * />
  * ```
  */
 export const TimePicker: React.FC<TimePickerProps> = ({
     value,
-    onValueChange,
-    format = '12',
+    onChange,
+    timeFormat = '12',
     minuteInterval = 1,
     theme,
     texts,
     style,
 }) => {
-    const [selectedTime, setSelectedTime] = useState(new Date(value));
+    const [selectedTime, setSelectedTime] = useState(moment(value));
+
+    // Update internal state when external value changes
+    useEffect(() => {
+        setSelectedTime(moment(value));
+    }, [value]);
 
     // Generate hours based on format
     const hours = useMemo(() => {
-        if (format === '24') {
+        if (timeFormat === '24') {
             return Array.from({ length: 24 }, (_, i) => i);
         } else {
             // 12-hour format: 12, 1, 2, ..., 11
             return Array.from({ length: 12 }, (_, i) => i === 0 ? 12 : i);
         }
-    }, [format]);
+    }, [timeFormat]);
 
     // Generate minutes based on interval
     const minutes = useMemo(() => {
@@ -58,17 +64,16 @@ export const TimePicker: React.FC<TimePickerProps> = ({
     const ampm = [amLabel, pmLabel];
 
     // Get current values
-    const currentHour24 = selectedTime.getHours();
-    const currentMinute = selectedTime.getMinutes();
+    const currentHour24 = selectedTime.hour();
+    const currentMinute = selectedTime.minute();
 
     // Convert to 12-hour format if needed
     const getCurrentDisplayHour = () => {
-        if (format === '24') {
+        if (timeFormat === '24') {
             return currentHour24;
         } else {
-            if (currentHour24 === 0) return 12;
-            if (currentHour24 > 12) return currentHour24 - 12;
-            return currentHour24;
+            const hour12 = selectedTime.format('h');
+            return parseInt(hour12);
         }
     };
 
@@ -83,10 +88,10 @@ export const TimePicker: React.FC<TimePickerProps> = ({
 
     // Handle hour change
     const handleHourChange = (_hour: string | number, index: number) => {
-        const newDate = new Date(selectedTime);
+        const newTime = selectedTime.clone();
         let newHour = hours[index];
 
-        if (format === '12') {
+        if (timeFormat === '12') {
             // Convert to 24-hour format
             if (newHour === 12) {
                 newHour = isPM ? 12 : 0;
@@ -95,34 +100,32 @@ export const TimePicker: React.FC<TimePickerProps> = ({
             }
         }
 
-        newDate.setHours(newHour);
-        setSelectedTime(newDate);
-        onValueChange(newDate);
+        newTime.hour(newHour);
+        setSelectedTime(newTime);
+        onChange(newTime.toDate());
     };
 
     // Handle minute change
     const handleMinuteChange = (_minute: string | number, index: number) => {
-        const newDate = new Date(selectedTime);
-        newDate.setMinutes(minutes[index]);
-        setSelectedTime(newDate);
-        onValueChange(newDate);
+        const newTime = selectedTime.clone();
+        newTime.minute(minutes[index]);
+        setSelectedTime(newTime);
+        onChange(newTime.toDate());
     };
 
     // Handle AM/PM change (only for 12-hour format)
     const handleAMPMChange = (_ampmValue: string | number, index: number) => {
-        const newDate = new Date(selectedTime);
-        let hour = newDate.getHours();
+        const newTime = selectedTime.clone();
         const newIsPM = index === 1;
 
-        if (newIsPM && hour < 12) {
-            hour += 12;
-        } else if (!newIsPM && hour >= 12) {
-            hour -= 12;
+        if (newIsPM && currentHour24 < 12) {
+            newTime.add(12, 'hours');
+        } else if (!newIsPM && currentHour24 >= 12) {
+            newTime.subtract(12, 'hours');
         }
 
-        newDate.setHours(hour);
-        setSelectedTime(newDate);
-        onValueChange(newDate);
+        setSelectedTime(newTime);
+        onChange(newTime.toDate());
     };
 
     // Configure wheels based on format
@@ -131,28 +134,28 @@ export const TimePicker: React.FC<TimePickerProps> = ({
             data: hours,
             selectedValue: getCurrentDisplayHour(),
             onValueChange: handleHourChange,
-            width: 80,
-            fixedWidth: true,
+            width: 60,
+            fixedWidth: false,
             textAlign: 'center',
         },
         {
             data: minutes,
             selectedValue: getClosestMinute(currentMinute),
             onValueChange: handleMinuteChange,
-            width: 80,
-            fixedWidth: true,
+            width: 60,
+            fixedWidth: false,
             textAlign: 'center',
         },
     ];
 
     // Add AM/PM wheel for 12-hour format
-    if (format === '12') {
+    if (timeFormat === '12') {
         wheels.push({
             data: ampm,
             selectedValue: isPM ? pmLabel : amLabel,
             onValueChange: handleAMPMChange,
-            width: 80,
-            fixedWidth: true,
+            width: 60,
+            fixedWidth: false,
             textAlign: 'center',
         });
     }

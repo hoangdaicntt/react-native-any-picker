@@ -4,6 +4,7 @@ export { PickerWheel } from './core/PickerWheel';
 export { SelectPicker } from './select';
 export { DatePicker } from './date';
 export { TimePicker } from './time';
+export { DateTimePicker } from './datetime';
 
 // Type exports
 export type {
@@ -14,4 +15,5 @@ export type {
     SelectPickerProps,
     DatePickerProps,
     TimePickerProps,
+    DateTimePickerProps,
 } from './core/types';

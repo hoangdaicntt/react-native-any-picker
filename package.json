@@ -1,7 +1,7 @@
 {
   "name": "react-native-any-picker",
   "version": "1.0.0",
-  "description": "Customizable scroll-based pickers for React Native (select, date, time)",
+  "description": "Customizable scroll-based pickers for React Native (select, date, time, datetime)",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "exports": {
@@ -20,6 +20,10 @@
     "./time": {
       "types": "./lib/time/index.d.ts",
       "default": "./lib/time/index.js"
+    },
+    "./datetime": {
+      "types": "./lib/datetime/index.d.ts",
+      "default": "./lib/datetime/index.js"
     }
   },
   "files": [
@@ -35,13 +39,16 @@
   "peerDependencies": {
     "react": ">=16.8.0",
     "react-native": ">=0.60.0",
-    "@shopify/flash-list": ">=1.0.0"
+    "@shopify/flash-list": ">=1.0.0",
+    "moment": ">=2.29.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.0",
     "@types/react-native": "^0.72.0",
     "typescript": "^5.0.0",
-    "@shopify/flash-list": "^1.7.1"
+    "@shopify/flash-list": "^1.7.1",
+    "moment": "^2.30.1",
+    "@types/moment": "^2.13.0"
   },
   "keywords": [
     "react-native",
@@ -49,9 +56,12 @@
     "select",
     "date-picker",
     "time-picker",
+    "datetime-picker",
+    "date-time-picker",
     "scroll-picker",
     "ios-picker",
-    "android-picker"
+    "android-picker",
+    "moment"
   ],
   "author": "",
   "license": "MIT",

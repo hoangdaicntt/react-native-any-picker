@@ -28,7 +28,7 @@ export const PickerWheel: React.FC<PickerWheelProps> = ({
     // Add padding items before and after for proper scrolling
     const paddingData = [null, null, ...data, null, null];
 
-    const scrollRef = useRef<FlashList<string | number | null>>(null);
+    const scrollRef = useRef<any>(null);
     const [scrollOffset, setScrollOffset] = useState(() => {
         const index = data.indexOf(selectedValue);
         return index >= 0 ? index : 0;
@@ -67,7 +67,6 @@ export const PickerWheel: React.FC<PickerWheelProps> = ({
             <FlashList<string | number | null>
                 ref={scrollRef}
                 data={paddingData}
-                estimatedItemSize={ITEM_HEIGHT}
                 renderItem={({ item, index }) => {
                     // Render padding items as empty space
                     if (item === null) {
@@ -108,6 +107,8 @@ export const PickerWheel: React.FC<PickerWheelProps> = ({
                         <View key={index} style={[sharedStyles.wheelItem, { opacity }]}>
                             <Text
                                 numberOfLines={1}
+                                ellipsizeMode="clip"
+                                allowFontScaling={false}
                                 style={{
                                     fontSize,
                                     color: textColor,

@@ -16,14 +16,14 @@ import { SelectPickerProps, WheelConfig } from '../core/types';
  * <SelectPicker
  *   items={items}
  *   value={selectedValue}
- *   onValueChange={setSelectedValue}
+ *   onChange={setSelectedValue}
  * />
  * ```
  */
 export const SelectPicker = <T extends any = any>({
     items,
     value,
-    onValueChange,
+    onChange,
     placeholder,
     theme,
     style,
@@ -46,7 +46,7 @@ export const SelectPicker = <T extends any = any>({
         const item = items[index];
         if (item) {
             setSelectedValue(item.value);
-            onValueChange(item.value);
+            onChange(item.value);
         }
     };
 

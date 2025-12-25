@@ -12,7 +12,7 @@ export const sharedStyles = StyleSheet.create({
     },
     wheelContainer: {
         height: PICKER_HEIGHT,
-        width:'100%'
+        width: '100%'
     },
     wheelContainerFixed: {
         width: 80,
@@ -33,6 +33,7 @@ export const sharedStyles = StyleSheet.create({
     wheelItem: {
         height: ITEM_HEIGHT,
         justifyContent: 'center',
-        paddingHorizontal: 8,
+        paddingHorizontal: 4,
+        alignItems: 'center',
     },
 });
